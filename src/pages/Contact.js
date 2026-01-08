@@ -21,6 +21,7 @@ const Contact = () => {
             </div>
             <div className="map-container">
                 <iframe
+                    title="Google Map of Clinic Location"
                     src="https://maps.google.com/maps?q=17.512175483661917,78.49946824790672&z=15&output=embed"
                     width="100%"
                     height="300"
