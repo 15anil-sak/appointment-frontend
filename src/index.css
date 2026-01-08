@@ -1,13 +1,671 @@
+/* Basic Reset & Box Sizing (moved to top) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary-color: #4285F4;
+  /* Google Blue */
+  --secondary-color: #00bcd4;
+  /* Light/Bright Teal or Aqua Blue */
+  --neutral-color-light: #f5f5f5;
+  /* Light Gray */
+  --neutral-color-white: #ffffff;
+  /* White */
+
+  --font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-family-sans-serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: var(--neutral-color-white);
+  color: #333;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: var(--font-family-monospace);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+a {
+  color: var(--secondary-color);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  background-color: var(--primary-color);
+  color: var(--neutral-color-white);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #283593;
+  /* Slightly lighter indigo */
+}
+
+.cta-button {
+  background-color: var(--primary-color);
+  color: var(--neutral-color-white);
+  border: none;
+  padding: 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+  background-color: var(--secondary-color);
+}
+
+
+/* Header Styling */
+header {
+  background-color: var(--primary-color);
+  padding: 1rem 2rem;
+  color: var(--neutral-color-white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.5rem;
+}
+
+header nav a {
+  color: var(--neutral-color-white);
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+header nav a:hover {
+  color: var(--secondary-color);
+  text-decoration: none;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo-container img {
+  max-height: 60px;
+  /* Adjust as needed */
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+
+.logo-link {
+  text-decoration: none;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--neutral-color-white);
+  /* Ensure text is white */
+  text-decoration: none;
+  /* Remove underline */
+}
+
+/* Main Content Area */
+main {
+  flex: 1;
+  /* Allows main content to grow and push footer down */
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  /* Center the main content */
+  width: 100%;
+}
+
+/* Grid Container - Mobile First (single column) */
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  /* Stack items vertically by default */
+  gap: 20px;
+  /* Space between grid items */
+}
+
+.grid-item {
+  background: #f4f4f4;
+  padding: 20px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+/* Footer Styling */
+footer {
+  background-color: var(--primary-color);
+  color: var(--neutral-color-white);
+  padding: 2rem;
+  text-align: center;
+  margin-top: auto;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.social-media a {
+  color: var(--neutral-color-white);
+  margin: 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.social-media a:hover {
+  color: var(--secondary-color);
+}
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.featured-blog-post {
+  margin-bottom: 40px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.featured-blog-post h2 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.featured-blog-post p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.blog-image-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.blog-image {
+  max-width: 300px;
+  /* Medium size */
+  display: block;
+  /* To allow margin auto for centering */
+  margin: 0 auto;
+  /* Center the image */
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.image-caption {
+  font-style: italic;
+  color: #888;
+  margin-top: 10px;
+  font-size: 0.9em;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+.modal-close-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 1rem;
+  transition: background-color 0.3s;
+}
+
+.modal-close-button:hover {
+  background-color: #0056b3;
+}
+
+.whatsapp-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  /* Corrected from left */
+  background-color: #25d366;
+  /* WhatsApp green */
+  color: white;
+  border-radius: 50%;
+  width: 70px;
+  /* Increased size */
+  height: 70px;
+  /* Increased size */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 36px;
+  /* Adjusted font size for balance */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  /* Ensure it stays on top of other content */
+  text-decoration: none;
+  /* Remove underline from anchor tag */
+  transition: transform 0.3s ease;
+  /* Added for hover effect consistency */
+}
+
+.whatsapp-button:hover {
+  background-color: #1da851;
+  /* Darker green on hover */
+  transform: scale(1.1);
+  /* Added for hover effect consistency */
+}
+
+
+
+.appointments-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.booking-section,
+.appointments-list-container {
+  width: 100%;
+  max-width: 600px;
+  background-color: #f9f9f9;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.appointments-page h1 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.appointment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.form-group label {
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.booking-message {
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.appointments-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.appointment-item {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.appointment-item h2 {
+  font-size: 1.25rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .appointments-page {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.blogs-page {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.blogs-page h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.blogs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  list-style: none;
+  padding: 0;
+  margin-top: 2rem;
+}
+
+.blog-card {
+  background-color: var(--neutral-color-white);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.blog-card h2 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.blog-card .blog-date {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin-bottom: 1rem;
+}
+
+.contact-page {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.contact-page h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  text-align: left;
+}
+
+.info-item {
+  background-color: var(--neutral-color-white);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.info-item h2 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.map-container {
+  margin-top: 2rem;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  background-color: var(--neutral-color-light);
+}
+
+.hero-text {
+  max-width: 40%;
+}
+
+.hero-image {
+  max-width: 55%;
+}
+
+.hero-image img {
+  max-width: 100%;
+  height: auto;
+  padding: 4rem 2rem;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.about-us {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.about-us h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.service-card {
+  background-color: var(--neutral-color-white);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.service-card .icon {
+  font-size: 3rem;
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+}
+
+/* Styling for the info note section in Home.js */
+.homepage-note-container {
+  background-color: #f8d7da;
+  /* Using the contrasting background from info-note */
+  color: #721c24;
+  /* Dark text color */
+  padding: 20px;
+  margin: 20px auto;
+  /* Center the container */
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1.1rem;
+  max-width: 900px;
+  /* Limit width like info-card */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  /* Add a subtle shadow */
+}
+
+.homepage-note-content p {
+  margin: 10px 0;
+}
+
+.homepage-note-bold {
+  font-weight: bold;
+}
+
+.homepage-note-special {
+  font-weight: bold;
+  /* Inherit from homepage-note-bold */
+  font-size: 1.2rem;
+  /* Slightly larger for special service */
+  color: #721c24;
+  background-color: #f5c6cb;
+  padding: 5px 10px;
+  /* Adjusted padding */
+  border-radius: 5px;
+  display: inline-block;
+  /* To allow padding and background to apply correctly */
+  margin-top: 5px;
+  /* Add some space above */
+}
+
+/* Media Query for larger screens (e.g., devices larger than 767px) */
+@media (min-width: 768px) {
+  .grid-container {
+    display: grid;
+    /* Use CSS Grid for 3 columns */
+    grid-template-columns: repeat(3, 1fr);
+    /* Three equal columns */
+    gap: 20px;
+    /* Space between grid items */
+  }
+}
+
+.services-page {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.services-page h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.services-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  list-style: none;
+  padding: 0;
+  margin-top: 2rem;
+}
+
+.service-item {
+  background-color: var(--neutral-color-white);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.service-item h2 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.service-item p {
+  margin-bottom: 1rem;
+}
+
+.service-item .price {
+  font-weight: bold;
+  color: var(--secondary-color);
 }
